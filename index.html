@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en" xml:lang="en">
+<head>
+    <title>GT101 MTA - اختبار منتصف الفصل: Attempt review | AOU Olexam</title>
+    <link rel="shortcut icon" href="https://olexam.arabou.edu.kw/theme/image.php/boost/theme/1770547242/favicon" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="https://olexam.arabou.edu.kw/theme/styles.php/boost/1770547242_1770279684/all" />
+    
+    <style>
+        /* تنسيقات الأسئلة */
+        .que.correct { border: 2px solid #28a745 !important; background-color: #fafffa !important; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .que.incorrect { border: 2px solid #dc3545 !important; background-color: #fffafa !important; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .que.not-answered { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 20px; background: #fff; }
+        .outcome { margin-top: 15px; padding: 10px; border-top: 1px solid #eee; background-color: #f9f9f9; }
+        .rightanswer { color: #28a745; font-weight: bold; }
+        .btn-check-answer { margin-top: 10px; cursor: pointer; padding: 5px 15px; background: #3961c5; color: #fff; border: none; border-radius: 4px; }
+        .btn-check-answer:hover { background: #2647a0; }
+        .btn-check-answer:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* تصميم القائمة الجانبية (Quiz Navigation) المطابق لمودل */
+        #quiz-nav .qnbutton {
+            position: relative;
+            display: inline-block;
+            width: 35px;
+            height: 45px;
+            margin: 0 4px 12px 4px;
+            padding: 0;
+            line-height: 32px;
+            text-align: center;
+            background-color: #fff;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        #quiz-nav .qnbutton .trafficlight {
+            display: block;
+            background-color: #fff;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            border-top: 1px solid #bbb;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* حالة الإجابة الصحيحة في القائمة */
+        #quiz-nav .qnbutton.correct { border-color: #28a745; }
+        #quiz-nav .qnbutton.correct .trafficlight { background-color: #28a745; border-top-color: #28a745; }
+
+        /* حالة الإجابة الخاطئة في القائمة */
+        #quiz-nav .qnbutton.incorrect { border-color: #dc3545; }
+        #quiz-nav .qnbutton.incorrect .trafficlight { background-color: #dc3545; border-top-color: #dc3545; }
+
+        .answer label { cursor: pointer; display: block; width: 100%; padding: 5px; }
+        .sticky-nav { position: sticky; top: 90px; }
+    </style>
+</head>
+
+<body id="page-mod-quiz-review" class="format-topics path-mod path-mod-quiz chrome dir-ltr lang-en yui-skin-sam yui3-skin-sam olexam-arabou-edu-kw pagelayout-secure">
+
+<div id="page-wrapper">
+    <nav class="navbar fixed-top bg-body navbar-expand" aria-label="Site navigation">
+        <div class="container-fluid">
+            <div class="navbar-brand d-flex align-items-center m-0 p-0 aabtn">
+                    <img src="https://i.ibb.co/s9YdkC2S/AOU-Logo-Navy-Blue-RGB-AW.png" class="logo me-1" alt="AOU Olexam">
+                AOU Olexam
+            </div>
+    
+    
+        </div>
+    </nav>
+
+    <div id="page" class="container-fluid" style="margin-top: 80px;">
+        <header id="page-header" class="row">
+            <div class="col-12 py-3">
+                <h1>[GT101] Learning and Information Technology</h1>
+            </div>
+        </header>
+
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-md-9">
+                <div id="questions-container"></div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="sticky-nav">
+                    <section id="mod_quiz_navblock" class="block block_fake card mb-3">
+                        <div class="card-body p-3">
+                            <h3 class="h5 card-title d-inline">Quiz navigation</h3>
+                            <div class="card-text content mt-3">
+                                <div id="quiz-nav" class="qn_buttons clearfix allquestionsononepage">
+                                    </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const rawData = [
+    ["What is the main function of the CPU?", ["Store data", "Process instructions", "Display graphics", "Manage files"], 1],
+    ["Which device is used for input?", ["Monitor", "Printer", "Keyboard", "Speaker"], 2],
+    ["What does RAM stand for?", ["Read Access Memory", "Random Access Memory", "Run Access Memory", "Real Application Memory"], 1],
+    ["Which of the following is an output device?", ["Mouse", "Scanner", "Monitor", "Keyboard"], 2],
+    ["What is the brain of the computer?", ["RAM", "CPU", "Hard Disk", "GPU"], 1],
+    ["Which storage is permanent?", ["RAM", "Cache", "Hard Disk", "Register"], 2],
+    ["What does OS stand for?", ["Open System", "Operating System", "Output System", "Optical System"], 1],
+    ["Which is an example of an operating system?", ["Microsoft Word", "Windows", "Excel", "PowerPoint"], 1],
+    ["What is used to connect to the internet?", ["Router", "Printer", "Monitor", "Speaker"], 0],
+    ["Which of the following is software?", ["Keyboard", "Mouse", "Windows", "CPU"], 2],
+    ["What does CPU stand for?", ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Control Processing Unit"], 1],
+    ["Which device prints documents?", ["Scanner", "Printer", "Monitor", "Keyboard"], 1],
+    ["Which is an input device?", ["Speaker", "Monitor", "Mouse", "Printer"], 2],
+    ["What is the function of RAM?", ["Permanent storage", "Temporary storage", "Input", "Output"], 1],
+    ["Which is a storage device?", ["Keyboard", "Mouse", "Hard Disk", "Monitor"], 2],
+    ["What is software?", ["Physical parts", "Programs and applications", "Wires", "Circuits"], 1],
+    ["Which is hardware?", ["Windows", "Excel", "Keyboard", "Word"], 2],
+    ["Which of the following is an example of input?", ["Printing", "Typing", "Displaying", "Playing sound"], 1],
+    ["Which unit processes data?", ["RAM", "CPU", "Hard Disk", "Monitor"], 1],
+    ["Which device shows output?", ["Mouse", "Keyboard", "Monitor", "Scanner"], 2],
+    ["What is a computer?", ["Machine that processes data", "Device for printing", "Input device", "Storage only"], 0],
+    ["Which is not an input device?", ["Keyboard", "Mouse", "Monitor", "Scanner"], 2],
+    ["Which is not an output device?", ["Printer", "Monitor", "Speaker", "Keyboard"], 3],
+    ["Which device stores data?", ["CPU", "Hard Disk", "Monitor", "Mouse"], 1],
+    ["What is the focus of Step 2 in the R.E.D. Model?", ["Recognizing assumptions and separating facts from fiction", "Making a final decision", "Evaluating the strengths and weaknesses of information", "Drawing conclusions based on emotional responses"], 0],
+    ["One of the specifications of solid-state drives (SSDs) is:", ["SSDs run with noise", "SSDs have moving parts", "SSDs are efficient", "SSDs emit huge heat"], 2],
+    ["Features like GPS and digital camera that are combined in smartphones illustrate:", ["Digital Divide", "Digital Convergence", "Digital Signature", "Digital Literacy"], 1],
+    ["Considering Bloom's Taxonomy, when you are able to explain the information using your own words, this is related to the 'Remembering' level of learning.", ["True", "False"], 1],
+    ["What is confirmation bias?", ["The habit to seek out and favor information that supports our beliefs", "The process of forgetting new information", "The ability to accept all viewpoints equally", "A method for technical troubleshooting"], 0],
+    ["Which of the following is NOT directly attached to the motherboard?", ["RAM", "Memory chips", "Monitor", "CPU"], 2],
+    ["What is the primary function of voice recognition?", ["To enhance microphone quality", "To control devices using spoken commands", "To improve speaker volume", "To convert text into speech"], 1],
+    ["Navigating the internet effectively requires good computer literacy skills.", ["False", "True"], 1],
+    ["Which sensor in a phone monitors overheating inside the device?", ["Fingerprint sensor", "Proximity sensor", "Magnetometer sensor", "Thermometer sensor"], 3],
+    ["Everything stored inside the computer is broken down into a series of 0s and 1s.", ["True", "False"], 0],
+    ["What is the function of the monitor?", ["Input", "Output", "Storage", "Processing"], 1],
+    ["Which is volatile memory?", ["Hard Disk", "ROM", "RAM", "CD"], 2],
+    ["Which is non-volatile?", ["RAM", "Cache", "Hard Disk", "Register"], 2],
+    ["Which is an example of application software?", ["Windows", "Linux", "Word", "BIOS"], 2],
+    ["Which is system software?", ["Excel", "Word", "Windows", "PowerPoint"], 2],
+    ["Which device inputs sound?", ["Speaker", "Microphone", "Monitor", "Printer"], 1],
+    ["Which device outputs sound?", ["Microphone", "Speaker", "Keyboard", "Mouse"], 1],
+    ["What is the function of the keyboard?", ["Output", "Input", "Storage", "Processing"], 1],
+    ["Which is an output device?", ["Scanner", "Printer", "Mouse", "Keyboard"], 1],
+    ["Which stores programs?", ["CPU", "RAM", "Hard Disk", "Monitor"], 2],
+    ["What is the function of the CPU?", ["Input", "Output", "Processing", "Storage"], 2],
+    ["Which is an example of hardware?", ["Windows", "Linux", "Mouse", "Excel"], 2],
+    ["Which is used to type?", ["Mouse", "Keyboard", "Monitor", "Speaker"], 1],
+    ["Which displays images?", ["Printer", "Monitor", "Speaker", "Scanner"], 1],
+    ["Which prints documents?", ["Monitor", "Printer", "Keyboard", "Mouse"], 1],
+    ["Which is used to scan documents?", ["Printer", "Scanner", "Monitor", "Speaker"], 1],
+    ["Which device controls all computer operations?", ["RAM", "CPU", "Monitor", "Keyboard"], 1],
+    ["Which is used for long-term storage?", ["RAM", "Cache", "Hard Disk", "Register"], 2],
+    ["Which of the following is input hardware?", ["Printer", "Speaker", "Mouse", "Monitor"], 2],
+    ["Which of the following is output hardware?", ["Keyboard", "Scanner", "Monitor", "Mouse"], 2],
+    ["Which memory is fastest?", ["Hard Disk", "RAM", "Cache", "CD"], 2],
+    ["Which memory is temporary?", ["ROM", "Hard Disk", "RAM", "CD"], 2],
+    ["Which is not storage device?", ["Hard Disk", "CD", "Keyboard", "Flash Drive"], 2],
+    ["Which device is used to hear sound?", ["Monitor", "Speaker", "Printer", "Scanner"], 1],
+    ["Which device is used to record sound?", ["Speaker", "Microphone", "Monitor", "Printer"], 1],
+    ["Which part is considered the brain of computer?", ["RAM", "CPU", "ROM", "Hard Disk"], 1],
+    ["Which is system software?", ["Word", "Excel", "Windows", "PowerPoint"], 2],
+    ["Which is application software?", ["Linux", "Windows", "Excel", "BIOS"], 2],
+    ["Which device inputs images?", ["Monitor", "Scanner", "Printer", "Speaker"], 1],
+    ["Which device outputs images?", ["Keyboard", "Mouse", "Monitor", "Scanner"], 2],
+    ["Which is used to move cursor?", ["Keyboard", "Mouse", "Printer", "Monitor"], 1],
+    ["Which stores temporary data?", ["Hard Disk", "ROM", "RAM", "CD"], 2],
+    ["Which is non-volatile memory?", ["RAM", "Cache", "ROM", "Register"], 2],
+    ["Which device is used to print?", ["Monitor", "Printer", "Scanner", "Speaker"], 1],
+    ["Which is an example of output?", ["Typing", "Printing", "Scanning", "Clicking"], 1],
+    ["Which is an example of input?", ["Display", "Sound", "Typing", "Printing"], 2],
+    ["Which unit performs calculations?", ["CPU", "Monitor", "Keyboard", "Mouse"], 0],
+    ["Which device shows videos?", ["Printer", "Monitor", "Speaker", "Scanner"], 1],
+    ["Which is used to store files?", ["CPU", "Hard Disk", "Keyboard", "Mouse"], 1],
+    ["Which is input device?", ["Printer", "Speaker", "Keyboard", "Monitor"], 2],
+    ["Which is output device?", ["Mouse", "Scanner", "Monitor", "Keyboard"], 2],
+    ["Which is storage device?", ["RAM", "Hard Disk", "CPU", "Monitor"], 1],
+    ["Which is processing unit?", ["CPU", "Keyboard", "Monitor", "Mouse"], 0],
+    ["Which is used for typing text?", ["Mouse", "Keyboard", "Monitor", "Printer"], 1],
+    ["Which device is used for pointing?", ["Keyboard", "Mouse", "Monitor", "Printer"], 1],
+    ["Which displays output?", ["Keyboard", "Mouse", "Monitor", "Scanner"], 2],
+    ["Which component executes instructions?", ["Monitor", "CPU", "Keyboard", "Mouse"], 1],
+    ["Which is a pointing device?", ["Keyboard", "Mouse", "Printer", "Monitor"], 1],
+    ["Which device produces hard copy?", ["Monitor", "Printer", "Speaker", "Scanner"], 1],
+    ["Which device captures photos into computer?", ["Printer", "Scanner", "Speaker", "Monitor"], 1],
+    ["Which is used to listen to audio?", ["Monitor", "Printer", "Speaker", "Scanner"], 2],
+    ["Which device is used to enter data?", ["Monitor", "Keyboard", "Printer", "Speaker"], 1],
+    ["Which is an example of storage?", ["CPU", "Hard Disk", "Monitor", "Mouse"], 1],
+    ["Which is used to display output?", ["Scanner", "Monitor", "Keyboard", "Mouse"], 1],
+    ["Which is system software?", ["PowerPoint", "Windows", "Word", "Excel"], 1],
+    ["Which is application software?", ["Windows", "Linux", "Excel", "BIOS"], 2],
+    ["Which memory is read-only?", ["RAM", "ROM", "Cache", "Register"], 1],
+    ["Which memory loses data when power is off?", ["ROM", "Hard Disk", "RAM", "CD"], 2],
+    ["Which is an input operation?", ["Printing", "Typing", "Displaying", "Playing sound"], 1],
+    ["Which is an output operation?", ["Typing", "Clicking", "Printing", "Scanning"], 2],
+    ["Which is the main memory?", ["Hard Disk", "RAM", "CD", "Flash Drive"], 1],
+    ["Which stores data permanently?", ["RAM", "Cache", "Hard Disk", "Register"], 2],
+    ["Which is hardware?", ["Excel", "Word", "Mouse", "Windows"], 2],
+    ["Which is software?", ["Keyboard", "Monitor", "Windows", "Mouse"], 2],
+    ["Which device is used to scan images?", ["Printer", "Scanner", "Monitor", "Speaker"], 1],
+    ["Which device is used for output?", ["Keyboard", "Mouse", "Monitor", "Scanner"], 2],
+    ["Which device is used for input?", ["Printer", "Speaker", "Keyboard", "Monitor"], 2],
+    ["Which unit controls the computer?", ["RAM", "CPU", "Monitor", "Hard Disk"], 1],
+    ["Which device is used to store files?", ["CPU", "Hard Disk", "Keyboard", "Monitor"], 1],
+    ["Which device is used to print documents?", ["Scanner", "Printer", "Monitor", "Speaker"], 1],
+    ["Which device is used to input sound?", ["Speaker", "Microphone", "Monitor", "Printer"], 1],
+    ["Which device is used to output sound?", ["Microphone", "Speaker", "Keyboard", "Mouse"], 1],
+    ["Which device is used to display text?", ["Printer", "Monitor", "Speaker", "Scanner"], 1],
+    ["Which device is used to type text?", ["Mouse", "Keyboard", "Monitor", "Printer"], 1],
+    ["Which device is used to move pointer?", ["Keyboard", "Mouse", "Monitor", "Printer"], 1],
+    ["Which device is used to process data?", ["Monitor", "CPU", "Keyboard", "Printer"], 1],
+    ["Which component is responsible for arithmetic operations?", ["Monitor", "CPU", "Keyboard", "Mouse"], 1],
+    ["Which device is used to store large amounts of data?", ["RAM", "Cache", "Hard Disk", "Register"], 2],
+    ["Which of the following is an example of input device?", ["Monitor", "Printer", "Keyboard", "Speaker"], 2],
+    ["Which of the following is an output device?", ["Mouse", "Keyboard", "Monitor", "Scanner"], 2],
+    ["Which part of computer stores data temporarily?", ["Hard Disk", "RAM", "ROM", "CD"], 1]
+];
+
+const questionsData = rawData.map((item, index) => ({
+    id: index + 1,
+    text: item[0],
+    options: item[1],
+    correctAnswer: item[2],
+    feedback: "The correct answer is: " + item[1][item[2]]
+}));
+
+function loadQuestions() {
+    const container = document.getElementById('questions-container');
+    const nav = document.getElementById('quiz-nav');
+    
+    questionsData.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.id = `q-${q.id}`;
+        qDiv.className = 'que multichoice not-answered';
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, optIndex) => {
+            optionsHtml += `
+                <div class="r${optIndex % 2}">
+                    <input type="radio" name="q${q.id}_answer" value="${optIndex}" id="q${q.id}_opt${optIndex}">
+                    <label for="q${q.id}_opt${optIndex}" class="ms-1">${String.fromCharCode(97 + optIndex)}. ${opt}</label>
+                </div>`;
+        });
+
+        qDiv.innerHTML = `
+            <div class="info">
+                <h3 class="no">Question <span class="qno">${q.id}</span></h3>
+                <div class="state">Not yet answered</div>
+            </div>
+            <div class="content">
+                <div class="formulation">
+                    <div class="qtext">${q.text}</div>
+                    <fieldset class="answer">${optionsHtml}</fieldset>
+                    <button class="btn-check-answer" id="btn-${q.id}" onclick="checkAnswer(${q.id})">Check Answer</button>
+                </div>
+                <div id="outcome-${q.id}" class="outcome d-none"></div>
+            </div>`;
+        
+        container.appendChild(qDiv);
+
+        // إنشاء زر التنقل المماثل لمودل
+        const navBtn = document.createElement('a');
+        navBtn.id = `navbtn-${q.id}`;
+        navBtn.className = 'qnbutton';
+        navBtn.href = `#q-${q.id}`;
+        navBtn.innerHTML = `${q.id}<span class="trafficlight"></span>`;
+        nav.appendChild(navBtn);
+    });
+}
+
+function checkAnswer(id) {
+    const q = questionsData.find(item => item.id === id);
+    const selected = document.querySelector(`input[name="q${id}_answer"]:checked`);
+    const qDiv = document.getElementById(`q-${id}`);
+    const outcomeDiv = document.getElementById(`outcome-${id}`);
+    const navBtn = document.getElementById(`navbtn-${id}`);
+    const currentBtn = document.getElementById(`btn-${id}`);
+
+    if (!selected) {
+        alert("Please select an answer first!");
+        return;
+    }
+
+    const userIndex = parseInt(selected.value);
+    const isCorrect = userIndex === q.correctAnswer;
+    
+    outcomeDiv.classList.remove('d-none');
+    outcomeDiv.innerHTML = `<div class="feedback"><div class="rightanswer">${q.feedback}</div></div>`;
+
+    if (isCorrect) {
+        qDiv.className = 'que multichoice correct';
+        qDiv.querySelector('.state').innerText = 'Correct';
+        navBtn.classList.add('correct'); 
+    } else {
+        qDiv.className = 'que multichoice incorrect';
+        qDiv.querySelector('.state').innerText = 'Incorrect';
+        navBtn.classList.add('incorrect');
+    }
+
+    const inputs = document.querySelectorAll(`input[name="q${id}_answer"]`);
+    inputs.forEach(input => input.disabled = true);
+    currentBtn.disabled = true;
+    currentBtn.innerText = "Completed";
+}
+
+window.onload = loadQuestions;
+</script>
+
+</body>
+</html>
